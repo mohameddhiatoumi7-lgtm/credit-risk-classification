@@ -94,52 +94,7 @@ export function PredictionResult({ result, onReset }: PredictionResultProps) {
         </CardContent>
       </Card>
 
-      {/* Facteurs d'influence */}
-      <Card className="glass border-white/20 shadow-xl">
-        <CardHeader className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-t-lg">
-          <CardTitle className="text-xl text-gray-800">Facteurs d'Influence</CardTitle>
-          <CardDescription className="text-gray-600">Indicateurs ayant le plus d'impact sur la prédiction</CardDescription>
-        </CardHeader>
-        <CardContent className="p-6 space-y-4">
-          {Array.isArray(result.factors) && result.factors.map((factor, index) => (
-            <div key={index} className="flex items-center justify-between p-4 rounded-xl bg-white/40 backdrop-blur-sm border border-white/30 hover:bg-white/60 transition-all duration-300">
-              <div className="flex items-center space-x-4">
-                <div className={`p-2 rounded-lg ${factor.impact === "positive" ? "bg-green-100 text-green-600" : factor.impact === "negative" ? "bg-red-100 text-red-600" : "bg-gray-100 text-gray-600"}`}>
-                  {factor.impact === "positive" ? <TrendingUp className="h-5 w-5" /> : factor.impact === "negative" ? <TrendingDown className="h-5 w-5" /> : <div className="h-5 w-5 rounded-full bg-gray-400" />}
-                </div>
-                <div>
-                  <div className="font-semibold text-gray-800">{factor.name}</div>
-                  <div className="text-sm text-gray-600">{factor.description}</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="font-bold text-lg text-gray-800">{factor.value.toFixed(2)}</div>
-                <div className={`text-xs font-medium ${factor.impact === "positive" ? "text-green-600" : factor.impact === "negative" ? "text-red-600" : "text-gray-500"}`}>
-                  {factor.impact === "positive" ? "✓ Favorable" : factor.impact === "negative" ? "⚠ Défavorable" : "○ Neutre"}
-                </div>
-              </div>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-
-      {/* Recommandations */}
-      <Card className="glass border-white/20 shadow-xl">
-        <CardHeader className="bg-gradient-to-r from-green-50 to-blue-50 rounded-t-lg">
-          <CardTitle className="text-xl text-gray-800">Recommandations</CardTitle>
-          <CardDescription className="text-gray-600">Actions suggérées pour améliorer la situation financière</CardDescription>
-        </CardHeader>
-        <CardContent className="p-6 space-y-4">
-          {Array.isArray(result.recommendations) && result.recommendations.map((rec, index) => (
-            <div key={index} className="flex items-start space-x-4 p-4 rounded-xl bg-gradient-to-r from-blue-50/50 to-green-50/50 backdrop-blur-sm border border-white/30 hover:from-blue-100/50 hover:to-green-100/50 transition-all duration-300">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-green-500 flex items-center justify-center flex-shrink-0 mt-1 shadow-lg">
-                <span className="text-sm font-bold text-white">{index + 1}</span>
-              </div>
-              <p className="text-sm text-gray-700 leading-relaxed">{rec}</p>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+      
     </div>
   )
 }

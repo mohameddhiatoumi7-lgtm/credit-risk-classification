@@ -44,7 +44,7 @@ export default function Dashboard() {
 
 const fetchData = async () => {
   try {
-    const response = await fetch("http://localhost:8000/predict")
+    const response = await fetch("http://localhost:8000/dashboard")
     const data = await response.json()
     setEnterprises(data.enterprises ?? [])
     if (data.stats) {

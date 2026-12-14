@@ -97,7 +97,7 @@ async def make_prediction(input_data: PredictionInput):
         logger.error(f"Erreur prédiction : {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.get("/predict")
+@app.get("/dashboard")
 def get_dashboard_data():
     try:
         logger.info(f"Lecture dashboard depuis: {EXCEL_PATH}")
